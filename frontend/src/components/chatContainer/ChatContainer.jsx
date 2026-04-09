@@ -17,7 +17,7 @@ function ChatContainer() {
 
     useEffect(() => {
         if (messageEndRef.current) {
-            messageEndRef.current.scrollIntoView({ behavior: 'smooth' });
+            messageEndRef.current.scrollIntoView();
         }
     }, [messages])
 

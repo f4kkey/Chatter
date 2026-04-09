@@ -16,6 +16,9 @@ export const authentication = async (req, res, next) => {
         req.user = user
         next()
     } catch (err) {
+        if (err.name === "TokenExpiredError" || err.name === "JsonWebTokenError") {
+            return res.status(401).json({ message: "Invalid or expired token" });
+        }
         console.log("Error in authentication:", err)
         res.status(500).json({ message: "Internal server error" })
     }

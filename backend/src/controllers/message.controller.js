@@ -121,9 +121,9 @@ export const getChatters = async (req, res) => {
 export const getUnreadUsers = async (req, res) => {
     try {
         const currentUser = req.user;
-        const unreadSenderIDs = await Message.distinct("senderID", { 
-            receiverID: currentUser._id, 
-            isRead: false 
+        const unreadSenderIDs = await Message.distinct("senderID", {
+            receiverID: currentUser._id,
+            isRead: false
         });
         res.status(200).json(unreadSenderIDs);
     } catch (error) {
