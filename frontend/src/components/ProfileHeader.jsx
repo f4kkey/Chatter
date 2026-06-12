@@ -1,13 +1,17 @@
 import React, { useRef, useState } from 'react'
-import { useAuthStore } from '../store/useAuthStore'
 import { LogOutIcon } from 'lucide-react'
+import { useAuthUserQuery, useLogoutMutation, useUpdateProfileMutation } from '../hooks/useAuthQueries'
 
 
 function ProfileHeader() {
-    const { logout, authUser, updateProfile } = useAuthStore()
+    const { data: authUser } = useAuthUserQuery()
+    const { mutate: logout } = useLogoutMutation()
+    const { mutateAsync: updateProfile } = useUpdateProfileMutation()
     const [selectedImg, setSelectedImg] = useState(null)
 
     const fileInputRef = useRef(null)
+
+    if (!authUser) return null
 
     const handleImageUpload = (e) => {
         const file = e.target.files[0]
@@ -58,7 +62,7 @@ function ProfileHeader() {
 
             <div className='flex gap-4 items-center'>
                 <button className='text-slate-400 hover:text-slate-200 transition'
-                    onClick={logout}
+                    onClick={() => logout()}
                 >
                     <LogOutIcon />
                 </button>

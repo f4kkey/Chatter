@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import { useAuthStore } from '../store/useAuthStore'
 import BorderAnimateContainer from '../components/BorderAnimateContainer'
-import { MessageCircleIcon, LockIcon, MailIcon, UserCircle2Icon, LoaderIcon } from 'lucide-react'
+import { MessageCircleIcon, LockIcon, MailIcon, LoaderIcon } from 'lucide-react'
 import { Link } from 'react-router'
+import { useLoginMutation } from '../hooks/useAuthQueries'
 
 function LoginPage() {
     const [formData, setFormData] = useState({ email: "", password: "" })
-    const { login, isLoggingIn } = useAuthStore()
+    const { mutate: login, isPending: isLoggingIn } = useLoginMutation()
     const handleSubmit = (e) => {
         e.preventDefault();
         login(formData)

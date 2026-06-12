@@ -1,15 +1,15 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useChatStore } from '../../store/useChatStore'
 import UserLoader from '../loader/UserLoader'
 import NoChatsFound from '../NoChatFound'
 import { useAuthStore } from '../../store/useAuthStore'
+import { useChattersQuery, useUnreadUsersQuery } from '../../hooks/useMessageQueries'
 
 function ChatList() {
-    const { getChatters, chatters, isUsersLoading, setSelectedUser, selectedUser, unreadUsers } = useChatStore()
+    const { setSelectedUser, selectedUser } = useChatStore()
     const { onlineUsers } = useAuthStore()
-    useEffect(() => {
-        getChatters()
-    }, [getChatters])
+    const { data: chatters = [], isLoading: isUsersLoading } = useChattersQuery()
+    const { data: unreadUsers = [] } = useUnreadUsersQuery()
 
     if (isUsersLoading) return <UserLoader />
     if (chatters.length === 0) return <NoChatsFound />

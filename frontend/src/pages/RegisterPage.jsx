@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { useAuthStore } from '../store/useAuthStore'
 import BorderAnimateContainer from '../components/BorderAnimateContainer'
 import { MessageCircleIcon, LockIcon, MailIcon, UserCircle2Icon, LoaderIcon } from 'lucide-react'
 import { Link } from 'react-router'
+import { useRegisterMutation } from '../hooks/useAuthQueries'
 function RegisterPage() {
     const [formData, setFormData] = useState({ fullName: "", email: "", password: "" })
-    const { register, isRegitering } = useAuthStore()
+    const { mutate: register, isPending: isRegistering } = useRegisterMutation()
     const handleSubmit = (e) => {
         e.preventDefault();
         register(formData)
@@ -60,9 +60,9 @@ function RegisterPage() {
                                 />
                             </div>
                         </div>
-                        <button className='auth-btn' type='submit' disabled={isRegitering}>
+                        <button className='auth-btn' type='submit' disabled={isRegistering}>
                             {
-                                isRegitering ? (
+                                isRegistering ? (
                                     <LoaderIcon className='w-full h-5 animate-spin text center' />
                                 ) : (
                                     "Create account"

@@ -1,14 +1,14 @@
 import React, { useRef, useState } from 'react'
-import { useChatStore } from '../../store/useChatStore'
 import toast from 'react-hot-toast'
 import { ImageUpIcon, SendIcon, XIcon } from 'lucide-react'
+import { useSendMessageMutation } from '../../hooks/useMessageQueries'
 
 function MessageInput() {
     const [text, setText] = useState("")
     const [imagePreview, setImagePreview] = useState(null)
     const fileInputRef = useRef(null)
 
-    const { sendMessage } = useChatStore()
+    const { mutate: sendMessage, isPending: isSending } = useSendMessageMutation()
 
     const handleSendMessage = (e) => {
         e.preventDefault()
@@ -38,7 +38,7 @@ function MessageInput() {
         }
     }
 
-    const removeImage = (e) => {
+    const removeImage = () => {
         setImagePreview(null)
         if (fileInputRef.current) fileInputRef.current.value = ""
     }
@@ -84,7 +84,7 @@ function MessageInput() {
 
                 <button
                     type="submit"
-                    disabled={!text.trim() && !imagePreview}
+                    disabled={isSending || (!text.trim() && !imagePreview)}
                     className="bg-gradient-to-r from-cyan-500 to-cyan-600 text-white rounded-lg px-4 py-2 font-medium hover:from-cyan-600 hover:to-cyan-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <SendIcon className='w-5 h-5' />

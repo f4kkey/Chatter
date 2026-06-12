@@ -1,19 +1,17 @@
 import React, { useEffect, useRef } from 'react'
 import { useChatStore } from '../../store/useChatStore'
-import { useAuthStore } from '../../store/useAuthStore'
 import ChatHeader from './ChatHeader'
 import NoChatHistoryPlaceholder from './NoChatHistoryPlaceholder'
 import MessagesLoader from '../loader/MessageLoader'
 import MessageInput from './MessageInput'
+import { useAuthUserQuery } from '../../hooks/useAuthQueries'
+import { useMessagesQuery } from '../../hooks/useMessageQueries'
 
 function ChatContainer() {
-    const { selectedUser, isMessagesLoading, messages, getMessages } = useChatStore()
-    const { authUser } = useAuthStore()
+    const { selectedUser } = useChatStore()
+    const { data: authUser } = useAuthUserQuery()
+    const { data: messages = [], isLoading: isMessagesLoading } = useMessagesQuery(selectedUser?._id)
     const messageEndRef = useRef(null)
-
-    useEffect(() => {
-        getMessages(selectedUser._id)
-    }, [getMessages, selectedUser])
 
     useEffect(() => {
         if (messageEndRef.current) {
@@ -30,9 +28,9 @@ function ChatContainer() {
                     (
                         <div className='max-w-3xl mx-auto space-y-6'>
                             {messages.map(msg => (
-                                <div key={msg._id} className={`chat ${msg.senderID === authUser._id ? 'chat-end' : 'chat-start'} `}>
+                                <div key={msg._id} className={`chat ${msg.senderID === authUser?._id ? 'chat-end' : 'chat-start'} `}>
                                     <div className={`
-                                        chat-bubble relative ${msg.senderID === authUser._id ?
+                                        chat-bubble relative ${msg.senderID === authUser?._id ?
                                             'bg-cyan-600 text-white' :
                                             'bg-slate-800 text-slate-200'
                                         }

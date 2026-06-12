@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react'
 import { useChatStore } from '../store/useChatStore'
+import { useAuthStore } from '../store/useAuthStore'
+import { useUnreadUsersQuery } from '../hooks/useMessageQueries'
 import BorderAnimateContainer from '../components/BorderAnimateContainer'
 import ProfileHeader from '../components/ProfileHeader'
 import TabSwitch from '../components/TabSwitch'
@@ -9,13 +11,15 @@ import ChatList from '../components/list/ChatList'
 import ContactList from '../components/list/ContactList'
 
 function ChatPage() {
-    const { tab, selectedUser, getUnreadUsers, subscribeToMessages, unsubscribeFromMessages } = useChatStore()
-    
+    const { tab, selectedUser, subscribeToMessages, unsubscribeFromMessages } = useChatStore()
+    const socket = useAuthStore((state) => state.socket)
+    useUnreadUsersQuery()
+
     useEffect(() => {
-        getUnreadUsers()
+        if (!socket) return
         subscribeToMessages()
         return () => unsubscribeFromMessages()
-    }, [getUnreadUsers, subscribeToMessages, unsubscribeFromMessages])
+    }, [socket, subscribeToMessages, unsubscribeFromMessages])
 
     return (
         <div className='relative w-full max-w-6xl h-[700px]'>

@@ -1,14 +1,14 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useChatStore } from '../../store/useChatStore'
 import UserLoader from '../loader/UserLoader'
 import { useAuthStore } from '../../store/useAuthStore'
+import { useContactsQuery, useUnreadUsersQuery } from '../../hooks/useMessageQueries'
 
 function ContactList() {
-    const { getAllContacts, setSelectedUser, isUsersLoading, allContacts, selectedUser, unreadUsers } = useChatStore()
+    const { setSelectedUser, selectedUser } = useChatStore()
     const { onlineUsers } = useAuthStore()
-    useEffect(() => {
-        getAllContacts()
-    }, [getAllContacts])
+    const { data: allContacts = [], isLoading: isUsersLoading } = useContactsQuery()
+    const { data: unreadUsers = [] } = useUnreadUsersQuery()
 
     if (isUsersLoading) return <UserLoader />
 

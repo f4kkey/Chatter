@@ -6,15 +6,17 @@ import RegisterPage from './pages/RegisterPage'
 import { useAuthStore } from './store/useAuthStore'
 import PageLoader from './components/loader/PageLoader'
 import { Toaster } from 'react-hot-toast'
+import { useAuthUserQuery } from './hooks/useAuthQueries'
 
 function App() {
-  const { checkAuth, isCheckingAuth, authUser } = useAuthStore()
+  const { data: authUser, isLoading: isCheckingAuth } = useAuthUserQuery()
+  const { connectSocket, disconnectSocket } = useAuthStore()
 
   useEffect(() => {
-    checkAuth()
-  }, [checkAuth])
-
-  console.log({ authUser })
+    if (isCheckingAuth) return
+    if (authUser) connectSocket(authUser)
+    else disconnectSocket()
+  }, [authUser, connectSocket, disconnectSocket, isCheckingAuth])
 
   if (isCheckingAuth) return <PageLoader />
 
