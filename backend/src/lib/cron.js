@@ -2,7 +2,7 @@ import { CronJob } from "cron"
 import http from "node:http";
 import https from "node:https";
 
-const job = new CronJob("*/40 * * * *", function () {
+const job = new CronJob("*/13 * * * *", function () {
     const base = process.env.CLIENT_URL;
     if (!base) return;
     const url = new URL("/health", base).href;
